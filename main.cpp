@@ -1,3 +1,4 @@
+#include "muscle_activation.hpp"
 #include <iostream>
 
 int main() {
@@ -6,11 +7,7 @@ int main() {
   std::cout << "EMG Muscle Activity Value: ";
   std::cin >> muscleActivity;
 
-  if (muscleActivity >= 0.50f) {
-    std::cout << "CLOSED" << std::endl;
-  } else {
-    std::cout << "OPEN" << std::endl;
-  }
+  muscle_threshold(muscleActivity);
 
   return 0;
 }

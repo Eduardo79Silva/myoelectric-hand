@@ -1,0 +1,4 @@
+{
+  "name": "myoelectric_hand",
+  "dependencies": ["spdlog", "gtest"]
+}

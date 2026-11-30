@@ -1,4 +1,4 @@
 {
-  "name": "myoelectric_hand",
+  "name": "myoelectric-hand",
   "dependencies": ["spdlog", "gtest"]
 }

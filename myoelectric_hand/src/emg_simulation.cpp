@@ -1,5 +1,3 @@
-#include <algorithm>
-#include <iostream>
 #include <random>
 
 #include "emg_simulation.hpp"
@@ -9,8 +7,14 @@ EMGSimulation::EMGSimulation(EMGSimulationConfig &config) : m_config(config) {}
 std::vector<double> EMGSimulation::generate() {
   std::vector<double> synthetic_emg;
 
-  std::random_device rd;
-  std::mt19937 mt(rd());
+  std::mt19937 mt;
+
+  if (EMGSimulation::m_config.seed.has_value()) {
+    mt.seed(EMGSimulation::m_config.seed.value());
+  } else {
+    mt.seed(EMGSimulation::m_rd());
+  }
+
   std::uniform_real_distribution<double> contraction_dist(-1.0, 1.0);
   std::uniform_real_distribution<double> rest_dist(-0.05, 0.05);
 

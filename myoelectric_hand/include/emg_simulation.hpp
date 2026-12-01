@@ -1,8 +1,12 @@
 #pragma once
 
+#include <cstdint>
+#include <optional>
+#include <random>
 #include <vector>
 
 struct EMGSimulationConfig {
+  std::optional<uint_least32_t> seed;
   double sample_rate_hz;
   double rest_seconds;
   double contraction_seconds;
@@ -17,4 +21,5 @@ public:
 
 private:
   EMGSimulationConfig m_config;
+  std::random_device m_rd;
 };

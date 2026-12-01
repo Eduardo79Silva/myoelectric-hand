@@ -7,7 +7,8 @@
 int main() {
   float muscleActivity = 0;
 
-  EMGSimulationConfig emg_config{.sample_rate_hz = 1000,
+  EMGSimulationConfig emg_config{.seed = {},
+                                 .sample_rate_hz = 1000,
                                  .rest_seconds = 1,
                                  .contraction_seconds = 1,
                                  .relaxation_seconds = 1};

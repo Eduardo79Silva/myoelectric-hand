@@ -3,7 +3,8 @@ cmake_minimum_required(VERSION 3.21)
 add_executable(MyoelectricHandTests
     main.cpp
     muscle_activation.cpp
-    emg_simulation.cpp)
+    emg_simulation.cpp
+    rms.cpp)
 
 find_package(spdlog CONFIG REQUIRED)
 find_package(GTest CONFIG REQUIRED)

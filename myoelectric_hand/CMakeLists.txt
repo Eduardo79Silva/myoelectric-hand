@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.21)
 add_library(MyoelectricHandLib
   src/muscle_activation.cpp
   src/emg_simulation.cpp
+  src/rms.cpp
 )
 
 target_include_directories(MyoelectricHandLib PUBLIC

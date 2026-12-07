@@ -1,27 +1,39 @@
 #include "muscle_activation.hpp"
+#include "finger.hpp"
 
 #include <gtest/gtest.h>
 
 TEST(MuscleActivationTest, ReturnsOpenBelowThreshold) {
-  EXPECT_EQ(muscle_threshold(0.3f), "OPEN");
+  Finger finger;
+  muscle_threshold(finger, 0.3f);
+  EXPECT_EQ(finger.get_finger_state(), FingerState::OPEN);
 }
 
 TEST(MuscleActivationTest, ReturnsClosedAboveThreshold) {
-  EXPECT_EQ(muscle_threshold(0.8f), "CLOSED");
+  Finger finger;
+  muscle_threshold(finger, 0.8f);
+  EXPECT_EQ(finger.get_finger_state(), FingerState::CLOSED);
 }
 
 TEST(MuscleActivationTest, ReturnsClosedAtThreshold) {
-  EXPECT_EQ(muscle_threshold(0.5f), "CLOSED");
+  Finger finger;
+  muscle_threshold(finger, 0.5f);
+  EXPECT_EQ(finger.get_finger_state(), FingerState::CLOSED);
 }
 
 TEST(MuscleActivationTest, ReturnsOpenAtZero) {
-  EXPECT_EQ(muscle_threshold(0.0f), "OPEN");
+  Finger finger;
+  muscle_threshold(finger, 0.0f);
+  EXPECT_EQ(finger.get_finger_state(), FingerState::OPEN);
 }
 
 TEST(MuscleActivationTest, ReturnsClosedAtMaximumActivation) {
-  EXPECT_EQ(muscle_threshold(1.0f), "CLOSED");
+  Finger finger;
+  muscle_threshold(finger, 1.0f);
+  EXPECT_EQ(finger.get_finger_state(), FingerState::CLOSED);
 }
 
 TEST(MuscleActivationTest, ThrowsInvalidInputType) {
-  ASSERT_DEATH(muscle_threshold(10.0f), "");
+  Finger finger;
+  ASSERT_DEATH(muscle_threshold(finger, 10.0f), "");
 }

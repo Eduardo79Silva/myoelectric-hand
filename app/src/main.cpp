@@ -1,4 +1,5 @@
 #include "emg_simulation.hpp"
+#include "finger.hpp"
 #include "muscle_activation.hpp"
 #include "rms.hpp"
 
@@ -9,6 +10,8 @@
 #define RMS_WINDOW 300
 
 int main() {
+  Finger finger;
+
   EMGSimulationConfig emg_config{.seed = {},
                                  .sample_rate_hz = 1000,
                                  .rest_seconds = 1,
@@ -24,8 +27,9 @@ int main() {
     double rms_value = rms(synthetic_emg, window_begin, RMS_WINDOW);
 
     std::cout << "RMS: " << rms_value << std::endl;
+    muscle_threshold(finger, rms_value);
 
-    std::cout << muscle_threshold(rms_value) << std::endl;
+    std::cout << (int)finger.get_finger_state() << std::endl;
 
     window_begin += RMS_WINDOW;
   }

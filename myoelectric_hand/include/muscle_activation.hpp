@@ -1,6 +1,6 @@
 #pragma once
 
+#include "finger.hpp"
 #include <cassert>
-#include <string>
 
-std::string muscle_threshold(float muscleActivity);
+void muscle_threshold(Finger &finger, float muscleActivity);
